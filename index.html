@@ -29,7 +29,6 @@ a{color:inherit;text-decoration:none}
 
 .shell{max-width:1140px;margin:auto;padding:0 22px}
 
-/* NAV */
 .nav{
   display:flex;
   justify-content:space-between;
@@ -75,7 +74,6 @@ select{
 .btn.alt{background:#ffffff12;color:#fff;border:1px solid #ffffff40}
 .btn.sm{padding:9px 14px;font-size:13px;border-radius:10px}
 
-/* HERO */
 .hero{
   text-align:center;
   padding:74px 0 56px;
@@ -115,7 +113,6 @@ select{
 .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .micro{color:#9cb5cf;font-size:13px;margin:18px auto 0}
 
-/* DASHBOARD PREVIEW */
 .dash{
   margin:46px auto 0;
   max-width:960px;
@@ -159,7 +156,6 @@ select{
 .bars i{display:block;flex:1;border-radius:6px 6px 0 0;background:linear-gradient(#62e4c4,#458ae0)}
 .axis{display:flex;justify-content:space-around;font-size:11px;color:#7086a0;margin-top:8px}
 
-/* SECTIONS */
 .section{padding:78px 0;text-align:center}
 .section h2{
   font-size:clamp(28px,4vw,42px);
@@ -186,7 +182,6 @@ select{
 .card p{font-size:14px;color:#b8cbe0;margin:0}
 .icon{font-size:26px;color:#75edce}
 
-/* SUITE MODULES */
 .pill-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .pill{
   font-size:11px;
@@ -198,7 +193,6 @@ select{
   border:1px solid #63ebc638;
 }
 
-/* DEMO / VIDEO SECTION */
 .videoarea{
   background:linear-gradient(135deg,#102c4a,#0e3b45);
   border:1px solid #357b8c;
@@ -264,7 +258,6 @@ select{
 .st-r5{background:#7f1d1d;color:#fecaca}
 .st-ok{background:#14532d;color:#bbf7d0}
 
-/* CALCULATOR */
 .calc{
   background:linear-gradient(125deg,#103c60,#12483f);
   border:1px solid #367e90;
@@ -293,7 +286,6 @@ select{
 .result strong{display:block;color:#6df0cd;font-size:clamp(26px,4vw,42px);margin:4px 0}
 .result small{color:#b5cbd9}
 
-/* CONTACT */
 .contact{
   background:linear-gradient(180deg,#0c1f35,#081526);
   border-top:1px solid #ffffff1a;
@@ -394,7 +386,6 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </header>
 
 <main id="top">
-  <!-- HERO -->
   <section class="hero">
     <div class="shell">
       <span class="eyebrow" data-t="eyebrow">BUILT FOR AMBITIOUS SMEs</span>
@@ -452,7 +443,6 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
     </div>
   </section>
 
-  <!-- PROBLEMS -->
   <section class="section shell" id="problems">
     <span class="eyebrow" data-t="problemTag">THE REAL PROBLEM</span>
     <h2 data-t="problemTitle">Sales are growing. But where is your cash?</h2>
@@ -476,7 +466,6 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
     </div>
   </section>
 
-  <!-- 3 MODULES -->
   <section class="section shell" id="suite" style="padding-top:24px">
     <span class="eyebrow" data-t="suiteTag">ONE UNIFIED SUITE</span>
     <h2 data-t="suiteTitle">Built around SME cash-flow workflows</h2>
@@ -512,7 +501,6 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
     </div>
   </section>
 
-  <!-- INTERACTIVE TOUR / VIDEO -->
   <section class="section shell" id="demo">
     <span class="eyebrow" data-t="tourTag">SEE ARSMART IN ACTION</span>
     <h2 data-t="tourTitle">A quick tour. A clearer picture.</h2>
@@ -525,7 +513,6 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
         <button type="button" class="demo-tab" onclick="switchDemo('video', this)" data-t="tabVideo">3. Video Walkthrough</button>
       </div>
 
-      <!-- TAB 1 -->
       <div id="demo-queue" class="demo-screen active">
         <strong data-t="demoQueueTitle">Overdue Queue with Live Aging & Estimated Interest</strong>
         <table class="mock-table">
@@ -564,7 +551,6 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
         </table>
       </div>
 
-      <!-- TAB 2 -->
       <div id="demo-email" class="demo-screen">
         <strong data-t="demoEmailTitle">Review Before Sending — Zero Accidental Emails</strong>
         <p style="color:#b8cbe0;font-size:13px;margin:8px 0 0" data-t="demoEmailDesc">
@@ -573,10 +559,8 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
         <div style="margin-top:14px;background:#0c2238;border:1px solid #2b5478;border-radius:10px;padding:14px;font-size:13px;white-space:pre-line;color:#dbeafe" id="emailPreviewBox"></div>
       </div>
 
-      <!-- TAB 3: YOUTUBE EMBED PLACEHOLDER -->
       <div id="demo-video" class="demo-screen">
         <div class="video-box" id="videoBox">
-          <!-- Replace YOUTUBE_ID below with your unlisted YouTube video ID -->
           <div>
             <div style="font-size:44px;color:var(--accent)">▶</div>
             <strong style="font-size:20px" data-t="videoReadyTitle">ARSmart 90-Second Walkthrough</strong>
@@ -587,7 +571,6 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
     </div>
   </section>
 
-  <!-- CALCULATOR -->
   <section class="section shell" id="calculator">
     <div class="calc">
       <span class="eyebrow" data-t="calcTag">CASH FLOW CALCULATOR</span>
@@ -612,7 +595,6 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
     </div>
   </section>
 
-  <!-- CONTACT -->
   <section class="contact" id="contact">
     <div class="contact-grid">
       <div class="contact-info">
@@ -668,7 +650,6 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 (() => {
   'use strict';
 
-  // Khi có video YouTube (chế độ Unlisted), dán mã ID vào đây (vd: 'dQw4w9WgXcQ')
   const YOUTUBE_VIDEO_ID = 'UfMXj3Brlxg';
 
   const dict = {
@@ -928,7 +909,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
       footer: '중소기업용 다국어 AR, AP & 리베이트 스위트 · Vercel & Google Sheets',
       invalid: '0 이상의 올바른 숫자를 입력하세요.', noReduction: '목표 DSO는 현재 DSO보다 작아야 합니다.',
       disclaimer: '참고용 추정치이며 결과를 보장하지 않습니다.',
-      emailSample: '[R5] 법적 조치 이관 안내 - INV2026-016\n- 고객사: Nông Sản Xanh Tây Nguyên\n- 독촉 청구서: INV2026-016 (연체 86일, 만기일: 2026. 09. 23.)\n- 총 잔액: 375,000,000 đ\n- 그중 연체 잔액: 250,000,000 đ\n- 연체이자 (12%): 4,076,712 đ\n- 총 납부액: 379,076,712 đ'
+      emailSample: '[R5] 법적 조치 이관 안내 - INV2026-016\n- 고객사：Nông Sản Xanh Tây Nguyên\n- 독촉 청구서：INV2026-016 (연체 86일, 만기일：2026. 09. 23.)\n- 총 잔액：375,000,000 đ\n- 그중 연체 잔액：250,000,000 đ\n- 연체이자 (12%)：4,076,712 đ\n- 총 납부액：379,076,712 đ'
     }
   };
 
@@ -1003,7 +984,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
         body: JSON.stringify({
           action: 'addTrialRequest',
           data: {
-            submittedAt: new Date().toISOString().replace('T', ' ').slice(0, 19),
+            submittedAt: new Date().toLocaleString('sv-SE', { timeZone: 'Asia/Ho_Chi_Minh' }),
             companyName: name,
             contactName: name,
             email: contact.includes('@') ? contact : '',
