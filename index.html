@@ -979,17 +979,57 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
     $('videoBox').innerHTML = `<iframe src="https://www.youtube.com/embed/${YOUTUBE_VIDEO_ID}" title="ARSmart Product Tour" allowfullscreen loading="lazy"></iframe>`;
   }
 
-  $('demoForm').addEventListener('submit', e => {
+  const TRIAL_API_URL =
+    'https://script.google.com/macros/s/AKfycbz5YcDzlXN-Pp6gpbIHW9ibxUkIPPVpJbzD_aFaiAjdlWQ3rjziIZtOaJcBBL33vsCZIQ/exec';
+
+  $('demoForm').addEventListener('submit', async e => {
     e.preventDefault();
+    const btn = e.target.querySelector('button[type="submit"]');
     const name = $('fName').value.trim();
     const contact = $('fContact').value.trim();
     const note = $('fNote').value.trim();
-    const subject = encodeURIComponent(`[ARSmart Demo] ${name}`);
-    const body = encodeURIComponent(`Name / Company: ${name}\nContact: ${contact}\nInterest: ${note}`);
-    window.location.href = `mailto:arsmart.support@gmail.com?subject=${subject}&body=${body}`;
-    $('formMsg').textContent = lang === 'vi'
-      ? 'Đang mở ứng dụng email để gửi yêu cầu...'
-      : 'Opening your email app to send the request...';
+    const currentLang = lang;
+
+    btn.disabled = true;
+    $('formMsg').textContent = currentLang === 'vi'
+      ? 'Đang lưu yêu cầu vào hệ thống...'
+      : 'Saving your request...';
+
+    try {
+      await fetch(TRIAL_API_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'addTrialRequest',
+          data: {
+            submittedAt: new Date().toISOString().replace('T', ' ').slice(0, 19),
+            companyName: name,
+            contactName: name,
+            email: contact.includes('@') ? contact : '',
+            phone: !contact.includes('@') ? contact : '',
+            contact: contact,
+            notes: note,
+            lang: currentLang,
+            source: window.location.hostname || 'landing'
+          }
+        })
+      });
+
+      $('formMsg').textContent = currentLang === 'vi'
+        ? 'Đã ghi nhận yêu cầu vào hệ thống! Chúng tôi sẽ liên hệ sớm.'
+        : 'Request recorded! We will contact you soon.';
+      e.target.reset();
+    } catch (err) {
+      const subject = encodeURIComponent(`[ARSmart Demo] ${name}`);
+      const body = encodeURIComponent(`Name / Company: ${name}\nContact: ${contact}\nInterest: ${note}`);
+      window.location.href = `mailto:arsmart.support@gmail.com?subject=${subject}&body=${body}`;
+      $('formMsg').textContent = currentLang === 'vi'
+        ? 'Không gửi trực tiếp được, đang mở ứng dụng email...'
+        : 'Direct submit failed, opening email app...';
+    } finally {
+      btn.disabled = false;
+    }
   });
 
   $('lang').addEventListener('change', translate);
