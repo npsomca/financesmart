@@ -1,0 +1,1001 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ARSmart: Multilingual Accounts Receivable, Accounts Payable, and Discount & Rebate management for SMEs.">
+<title>ARSmart | Turn Receivables into Cash</title>
+<style>
+:root{
+  --bg:#071426;
+  --surface:#102239;
+  --surface-2:#15314d;
+  --line:#2b4b6b;
+  --text:#eef6ff;
+  --muted:#aec3dc;
+  --accent:#63ebc6;
+  --accent-2:#75adff;
+  --danger:#f07f66;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  color:var(--text);
+  background:var(--bg);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;line-height:1.55;background:var(--bg)}
+button,select,input,textarea{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+
+.shell{max-width:1140px;margin:auto;padding:0 22px}
+
+/* NAV */
+.nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  padding:18px 0;
+  border-bottom:1px solid #ffffff1c;
+  position:sticky;
+  top:0;
+  background:rgba(7,20,38,0.9);
+  backdrop-filter:blur(10px);
+  z-index:100;
+}
+.brand{font-weight:900;font-size:24px;letter-spacing:-0.8px;white-space:nowrap}
+.brand span,.accent-txt{color:var(--accent)}
+.nav-links{display:flex;gap:22px;font-size:14px;color:#cfe0f2;font-weight:600}
+.nav-links a:hover{color:var(--accent)}
+.navright{display:flex;gap:10px;align-items:center}
+select{
+  background:#142b44;
+  color:white;
+  border:1px solid #42617b;
+  border-radius:9px;
+  padding:9px 10px;
+  font-size:13px;
+}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  background:var(--accent);
+  color:#082638;
+  font-weight:800;
+  border:0;
+  border-radius:12px;
+  padding:12px 20px;
+  font-size:14px;
+  transition:transform .15s,opacity .15s;
+}
+.btn:hover{opacity:.92;transform:translateY(-1px)}
+.btn.alt{background:#ffffff12;color:#fff;border:1px solid #ffffff40}
+.btn.sm{padding:9px 14px;font-size:13px;border-radius:10px}
+
+/* HERO */
+.hero{
+  text-align:center;
+  padding:74px 0 56px;
+  background:radial-gradient(ellipse at top,#184879 0%,#071426 70%);
+}
+.eyebrow{
+  display:inline-block;
+  color:#8af4d8;
+  border:1px solid #63ebc655;
+  background:#63ebc60f;
+  border-radius:50px;
+  padding:6px 14px;
+  font-size:12px;
+  letter-spacing:.9px;
+  font-weight:800;
+  text-transform:uppercase;
+}
+.hero h1{
+  font-size:clamp(36px,6vw,70px);
+  line-height:1.08;
+  letter-spacing:-.04em;
+  margin:22px auto 18px;
+  max-width:920px;
+}
+.accent{
+  background:linear-gradient(100deg,#63efc9,#75adff);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.lead{
+  font-size:18px;
+  color:#b4c8df;
+  max-width:700px;
+  margin:0 auto 28px;
+}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.micro{color:#9cb5cf;font-size:13px;margin:18px auto 0}
+
+/* DASHBOARD PREVIEW */
+.dash{
+  margin:46px auto 0;
+  max-width:960px;
+  border:5px solid #3a597e;
+  background:#f5f8fd;
+  color:#193450;
+  border-radius:18px;
+  box-shadow:0 24px 60px #0009;
+  overflow:hidden;
+  text-align:left;
+}
+.dashhead{
+  padding:14px 20px;
+  border-bottom:1px solid #dce5ee;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  font-weight:800;
+  font-size:14px;
+}
+.sample{
+  font-size:11px;
+  color:#007c5c;
+  background:#d9f7ed;
+  padding:4px 10px;
+  border-radius:20px;
+}
+.metrics{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  padding:16px;
+}
+.metric{padding:16px 18px;background:#fff;border-radius:12px;border:1px solid #e7edf5}
+.metric small{color:#6c8198;font-size:12px}
+.metric strong{display:block;font-size:clamp(18px,3vw,27px);margin-top:6px}
+.metric em{font-size:11px;color:#188a75;font-style:normal}
+.chart{background:white;margin:0 16px 16px;padding:18px 20px;border-radius:12px;border:1px solid #e7edf5}
+.bars{display:flex;align-items:end;gap:16px;height:112px;border-bottom:1px solid #dce5ef;margin-top:10px}
+.bars i{display:block;flex:1;border-radius:6px 6px 0 0;background:linear-gradient(#62e4c4,#458ae0)}
+.axis{display:flex;justify-content:space-around;font-size:11px;color:#7086a0;margin-top:8px}
+
+/* SECTIONS */
+.section{padding:78px 0;text-align:center}
+.section h2{
+  font-size:clamp(28px,4vw,42px);
+  letter-spacing:-.03em;
+  line-height:1.18;
+  margin:16px 0 12px;
+}
+.muted{color:var(--muted);max-width:720px;margin:0 auto 24px}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  margin-top:32px;
+  text-align:left;
+}
+.card{
+  background:linear-gradient(135deg,var(--surface-2),var(--surface));
+  border:1px solid var(--line);
+  padding:24px;
+  border-radius:18px;
+}
+.card b{display:block;font-size:19px;margin:8px 0 6px}
+.card p{font-size:14px;color:#b8cbe0;margin:0}
+.icon{font-size:26px;color:#75edce}
+
+/* SUITE MODULES */
+.pill-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pill{
+  font-size:11px;
+  font-weight:700;
+  padding:4px 9px;
+  border-radius:99px;
+  background:#63ebc61a;
+  color:#8af4d8;
+  border:1px solid #63ebc638;
+}
+
+/* DEMO / VIDEO SECTION */
+.videoarea{
+  background:linear-gradient(135deg,#102c4a,#0e3b45);
+  border:1px solid #357b8c;
+  border-radius:24px;
+  padding:24px;
+  max-width:960px;
+  margin:30px auto 0;
+  text-align:left;
+}
+.demo-tabs{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:18px;
+  justify-content:center;
+}
+.demo-tab{
+  background:#092138;
+  color:#b9cde2;
+  border:1px solid #376480;
+  padding:9px 16px;
+  border-radius:10px;
+  font-size:13px;
+  font-weight:700;
+}
+.demo-tab.active{
+  background:var(--accent);
+  color:#082638;
+  border-color:var(--accent);
+}
+.demo-screen{
+  display:none;
+  background:#071728;
+  border:1px solid #2f5c78;
+  border-radius:14px;
+  padding:22px;
+}
+.demo-screen.active{display:block}
+.video-box{
+  position:relative;
+  aspect-ratio:16/9;
+  border-radius:12px;
+  overflow:hidden;
+  background:radial-gradient(circle at center,#18436c,#071525);
+  display:grid;
+  place-items:center;
+  text-align:center;
+  padding:24px;
+}
+.video-box iframe{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  border:0;
+}
+.demo-note{color:#b6cce0;font-size:13px;margin:12px 0 0;text-align:center}
+.mock-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}
+.mock-table th,.mock-table td{padding:10px 12px;border-bottom:1px solid #1e3d5c;text-align:left}
+.mock-table th{color:#8af4d8;font-size:12px}
+.status-chip{display:inline-block;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:700}
+.st-r3{background:#7c2d12;color:#fed7aa}
+.st-r5{background:#7f1d1d;color:#fecaca}
+.st-ok{background:#14532d;color:#bbf7d0}
+
+/* CALCULATOR */
+.calc{
+  background:linear-gradient(125deg,#103c60,#12483f);
+  border:1px solid #367e90;
+  border-radius:24px;
+  padding:36px 26px;
+}
+.fields{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+  text-align:left;
+  margin:26px 0;
+}
+.fields label{font-size:13px;color:#d1e4f4;font-weight:600}
+.fields input{
+  display:block;
+  margin-top:8px;
+  width:100%;
+  background:#09293d;
+  color:white;
+  border:1px solid #6086a0;
+  border-radius:10px;
+  padding:12px;
+}
+.result{background:#092b3a;border-radius:14px;padding:22px}
+.result strong{display:block;color:#6df0cd;font-size:clamp(26px,4vw,42px);margin:4px 0}
+.result small{color:#b5cbd9}
+
+/* CONTACT */
+.contact{
+  background:linear-gradient(180deg,#0c1f35,#081526);
+  border-top:1px solid #ffffff1a;
+  padding:74px 22px;
+}
+.contact-grid{
+  max-width:1000px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:1fr 1.15fr;
+  gap:32px;
+  align-items:start;
+}
+.contact-info h2{font-size:clamp(26px,3.6vw,38px);margin:14px 0 12px;line-height:1.18}
+.contact-info p{color:#b2c8df;margin:0 0 18px}
+.contact-list{display:flex;flex-direction:column;gap:12px}
+.contact-item{
+  background:#112740;
+  border:1px solid #294969;
+  border-radius:12px;
+  padding:14px 16px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+.contact-item small{display:block;color:#93aec9;font-size:12px}
+.contact-item a,.contact-item strong{color:#8cf5d9;font-size:15px}
+.contact-form{
+  background:#10243b;
+  border:1px solid #2c4e70;
+  border-radius:18px;
+  padding:24px;
+}
+.contact-form h3{margin:0 0 14px;font-size:18px}
+.fg{margin-bottom:13px}
+.fg label{display:block;font-size:13px;color:#cfe0f2;margin-bottom:5px;font-weight:600}
+.fg input,.fg textarea{
+  width:100%;
+  background:#091a2c;
+  color:#fff;
+  border:1px solid #3c6082;
+  border-radius:10px;
+  padding:11px 12px;
+  font-size:14px;
+}
+.form-msg{font-size:13px;color:#63ebc6;margin-top:10px;min-height:18px}
+
+footer{
+  border-top:1px solid #ffffff1a;
+  color:#9fb5ce;
+  padding:24px 0;
+  font-size:13px;
+  text-align:center;
+}
+
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
+  outline:3px solid #9cf7de;
+  outline-offset:2px;
+}
+
+@media(max-width:860px){
+  .nav-links{display:none}
+  .contact-grid{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+  .hero{padding-top:46px}
+  .cards,.fields{grid-template-columns:1fr}
+  .section{padding:56px 0}
+  .metrics{padding:10px;gap:8px}
+  .metric{padding:12px}
+  .chart{padding:12px;margin:0 10px 10px}
+  .videoarea{padding:14px}
+}
+</style>
+</head>
+<body>
+
+<header class="shell nav">
+  <a class="brand" href="#top">AR<span>Smart</span></a>
+  <nav class="nav-links" aria-label="Main navigation">
+    <a href="#suite" data-t="navSuite">Modules</a>
+    <a href="#demo" data-t="navDemo">Product Tour</a>
+    <a href="#calculator" data-t="navCalc">DSO Calculator</a>
+    <a href="#contact" data-t="navContact">Contact</a>
+  </nav>
+  <div class="navright">
+    <select id="lang" aria-label="Website language">
+      <option value="vi">Tiếng Việt</option>
+      <option value="en">English</option>
+      <option value="fr">Français</option>
+      <option value="zh">繁體中文</option>
+      <option value="ja">日本語</option>
+      <option value="ko">한국어</option>
+    </select>
+    <a class="btn sm" href="#contact" data-t="contactBtn">Request Demo</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="shell">
+      <span class="eyebrow" data-t="eyebrow">BUILT FOR AMBITIOUS SMEs</span>
+      <h1>
+        <span data-t="hero1">You Made the Sale.</span><br>
+        <span class="accent" data-t="hero2">Now Get Paid.</span>
+      </h1>
+      <p class="lead" data-t="lead">Manage Accounts Receivable, Accounts Payable, and Rebates in one clear, multilingual workspace — with full control before every reminder is sent.</p>
+      <div class="actions">
+        <a href="#contact" class="btn" data-t="request">Request a Live Demo</a>
+        <a href="#demo" class="btn alt" data-t="watch">Explore Product Tour ↓</a>
+      </div>
+      <p class="micro" data-t="micro">6 Languages · Aging up to 90+ Days · Semi-Auto Safe Reminders · Google Sheets Powered</p>
+
+      <div class="dash">
+        <div class="dashhead">
+          <span data-t="overview">Receivables Overview</span>
+          <span class="sample" data-t="sample">Illustrative data</span>
+        </div>
+        <div class="metrics">
+          <div class="metric">
+            <small data-t="total">Total Receivables</small>
+            <strong id="mTotal">₫8.45B</strong>
+            <em data-t="portfolio">Portfolio overview</em>
+          </div>
+          <div class="metric">
+            <small data-t="overdue">Overdue Balance</small>
+            <strong style="color:#db7057" id="mOverdue">₫2.16B</strong>
+            <em style="color:#db7057">25.6%</em>
+          </div>
+          <div class="metric">
+            <small data-t="collected">Collected This Month</small>
+            <strong id="mCollected">₫1.38B</strong>
+            <em data-t="cash">Cash received</em>
+          </div>
+        </div>
+        <div class="chart">
+          <b data-t="aging">Receivables Aging</b>
+          <div class="bars">
+            <i style="height:88%"></i>
+            <i style="height:64%"></i>
+            <i style="height:46%"></i>
+            <i style="height:31%"></i>
+            <i style="height:18%"></i>
+          </div>
+          <div class="axis">
+            <span data-t="currentBucket">Current</span>
+            <span>1–30</span>
+            <span>31–60</span>
+            <span>61–90</span>
+            <span>90+</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEMS -->
+  <section class="section shell" id="problems">
+    <span class="eyebrow" data-t="problemTag">THE REAL PROBLEM</span>
+    <h2 data-t="problemTitle">Sales are growing. But where is your cash?</h2>
+    <p class="muted" data-t="problemLead">Three questions every SME owner should answer in seconds.</p>
+    <div class="cards">
+      <article class="card">
+        <div class="icon">◎</div>
+        <b data-t="q1">Who owes me?</b>
+        <p data-t="a1">See total balance and overdue debt per customer at a glance.</p>
+      </article>
+      <article class="card">
+        <div class="icon">◷</div>
+        <b data-t="q2">What's overdue?</b>
+        <p data-t="a2">Track invoices across 1–30, 31–60, 61–90, and 90+ aging buckets.</p>
+      </article>
+      <article class="card">
+        <div class="icon">↗</div>
+        <b data-t="q3">Who's following up?</b>
+        <p data-t="a3">Keep R1–R5 reminders, late interest estimates, and sent logs under control.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 3 MODULES -->
+  <section class="section shell" id="suite" style="padding-top:24px">
+    <span class="eyebrow" data-t="suiteTag">ONE UNIFIED SUITE</span>
+    <h2 data-t="suiteTitle">Built around SME cash-flow workflows</h2>
+    <p class="muted" data-t="suiteLead">Start with Accounts Receivable, then expand smoothly to Payables and Rebates on the same lightweight stack.</p>
+    <div class="cards">
+      <article class="card">
+        <div class="icon">📊</div>
+        <b data-t="mod1Title">Accounts Receivable (AR)</b>
+        <p data-t="mod1Desc">Customer credit tracking, 90+ day aging reports, R1–R5 multilingual email reminders with full preview before sending, and late interest calculation.</p>
+        <div class="pill-row">
+          <span class="pill">Aging 90+</span>
+          <span class="pill">R1–R5 Safe Send</span>
+        </div>
+      </article>
+      <article class="card">
+        <div class="icon">🧾</div>
+        <b data-t="mod2Title">Accounts Payable (AP)</b>
+        <p data-t="mod2Desc">Track supplier bills, upcoming due dates, and payment schedules so you protect cash flow and avoid late fees.</p>
+        <div class="pill-row">
+          <span class="pill">Due Calendar</span>
+          <span class="pill">Cash Outflow</span>
+        </div>
+      </article>
+      <article class="card">
+        <div class="icon">🎯</div>
+        <b data-t="mod3Title">Discount & Rebate</b>
+        <p data-t="mod3Desc">Monitor trade discounts, target tiers, and year-end customer rebates clearly without messy spreadsheet formulas.</p>
+        <div class="pill-row">
+          <span class="pill">Rebate Tiers</span>
+          <span class="pill">Audit Trail</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE TOUR / VIDEO -->
+  <section class="section shell" id="demo">
+    <span class="eyebrow" data-t="tourTag">SEE ARSMART IN ACTION</span>
+    <h2 data-t="tourTitle">A quick tour. A clearer picture.</h2>
+    <p class="muted" data-t="tourLead">Preview key screens right away — or play the 90-second video walkthrough when ready.</p>
+
+    <div class="videoarea">
+      <div class="demo-tabs" role="tablist">
+        <button type="button" class="demo-tab active" onclick="switchDemo('queue', this)" data-t="tabQueue">1. Reminder Queue</button>
+        <button type="button" class="demo-tab" onclick="switchDemo('email', this)" data-t="tabEmail">2. Safe Preview Email</button>
+        <button type="button" class="demo-tab" onclick="switchDemo('video', this)" data-t="tabVideo">3. Video Walkthrough</button>
+      </div>
+
+      <!-- TAB 1 -->
+      <div id="demo-queue" class="demo-screen active">
+        <strong data-t="demoQueueTitle">Overdue Queue with Live Aging & Estimated Interest</strong>
+        <table class="mock-table">
+          <thead>
+            <tr>
+              <th data-t="thInv">Invoice</th>
+              <th data-t="thCust">Customer</th>
+              <th data-t="thOverdue">Overdue</th>
+              <th data-t="thBal">Balance</th>
+              <th data-t="thLvl">Level</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>INV2026-016</td>
+              <td>Nông Sản Xanh Tây Nguyên</td>
+              <td>86 <span data-t="days">days</span></td>
+              <td>₫250,000,000</td>
+              <td><span class="status-chip st-r5">R5</span></td>
+            </tr>
+            <tr>
+              <td>INV2026-021</td>
+              <td>Thực Phẩm Á Châu</td>
+              <td>42 <span data-t="days">days</span></td>
+              <td>₫145,000,000</td>
+              <td><span class="status-chip st-r3">R3</span></td>
+            </tr>
+            <tr>
+              <td>INV2026-028</td>
+              <td>Thiết Bị Tân Tiến</td>
+              <td>0 <span data-t="days">days</span></td>
+              <td>₫90,000,000</td>
+              <td><span class="status-chip st-ok">OK</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- TAB 2 -->
+      <div id="demo-email" class="demo-screen">
+        <strong data-t="demoEmailTitle">Review Before Sending — Zero Accidental Emails</strong>
+        <p style="color:#b8cbe0;font-size:13px;margin:8px 0 0" data-t="demoEmailDesc">
+          Automatically calculates Total Debt, Overdue Amount, Late Interest, and localized Due Date (dd/mm/yyyy for Vietnamese, mm/dd/yyyy for English) before you click Send.
+        </p>
+        <div style="margin-top:14px;background:#0c2238;border:1px solid #2b5478;border-radius:10px;padding:14px;font-size:13px;white-space:pre-line;color:#dbeafe" id="emailPreviewBox"></div>
+      </div>
+
+      <!-- TAB 3: YOUTUBE EMBED PLACEHOLDER -->
+      <div id="demo-video" class="demo-screen">
+        <div class="video-box" id="videoBox">
+          <!-- Replace YOUTUBE_ID below with your unlisted YouTube video ID -->
+          <div>
+            <div style="font-size:44px;color:var(--accent)">▶</div>
+            <strong style="font-size:20px" data-t="videoReadyTitle">ARSmart 90-Second Walkthrough</strong>
+            <p class="demo-note" data-t="videoReadyDesc">Tip: Host your compressed MP4 on YouTube (Unlisted) or Vimeo and paste the embed ID into YOUTUBE_VIDEO_ID inside index.html so the page stays fast on Vercel.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALCULATOR -->
+  <section class="section shell" id="calculator">
+    <div class="calc">
+      <span class="eyebrow" data-t="calcTag">CASH FLOW CALCULATOR</span>
+      <h2 data-t="calcTitle">What could faster collections unlock?</h2>
+      <p class="muted" data-t="calcLead">Estimate working capital released by reducing Days Sales Outstanding (DSO).</p>
+      <div class="fields">
+        <label><span data-t="salesLabel">Monthly credit sales (million VND)</span>
+          <input type="number" id="sales" min="0" max="100000000" value="3000" step="any">
+        </label>
+        <label><span data-t="dsoLabel">Current DSO (days)</span>
+          <input type="number" id="dso" min="0" max="3650" value="60" step="any">
+        </label>
+        <label><span data-t="targetLabel">Target DSO (days)</span>
+          <input type="number" id="target" min="0" max="3650" value="45" step="any">
+        </label>
+      </div>
+      <div class="result">
+        <span data-t="resultLabel">Potential working capital released</span>
+        <strong id="result" aria-live="polite"></strong>
+        <small id="calcDetail"></small>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <span class="eyebrow" data-t="contactTag">LET'S TALK</span>
+        <h2 data-t="contactTitle">Ready to see ARSmart with your data?</h2>
+        <p data-t="contactLead">Get a quick 15-minute walkthrough tailored to your receivables, payables, and rebate workflow.</p>
+        <div class="contact-list">
+          <div class="contact-item">
+            <div>
+              <small>Email</small>
+              <a href="mailto:nguyephamsonca@gmail.com">nguyephamsonca@gmail.com</a>
+            </div>
+            <span class="pill">Direct</span>
+          </div>
+          <div class="contact-item">
+            <div>
+              <small>Zalo / Phone</small>
+              <a href="tel:08777876441">0877 787 6441</a>
+            </div>
+            <span class="pill">VN</span>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form" id="demoForm">
+        <h3 data-t="formTitle">Request a Demo</h3>
+        <div class="fg">
+          <label for="fName" data-t="fName">Your Name / Company</label>
+          <input id="fName" type="text" required placeholder="Nguyễn Văn A — Công ty ABC">
+        </div>
+        <div class="fg">
+          <label for="fContact" data-t="fContact">Email or Zalo</label>
+          <input id="fContact" type="text" required placeholder="email@company.com / 09xx...">
+        </div>
+        <div class="fg">
+          <label for="fNote" data-t="fNote">What do you want to manage?</label>
+          <textarea id="fNote" rows="3" placeholder="AR / AP / Discount & Rebate..."></textarea>
+        </div>
+        <button type="submit" class="btn" style="width:100%" data-t="fSubmit">Send Request via Email</button>
+        <div class="form-msg" id="formMsg"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="shell">
+    <strong>ARSmart</strong> · <span data-t="footer">Multilingual AR, AP & Rebate Suite for SMEs · Built on Vercel & Google Sheets</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  'use strict';
+
+  // Khi có video YouTube (chế độ Unlisted), dán mã ID vào đây (vd: 'dQw4w9WgXcQ')
+  const YOUTUBE_VIDEO_ID = 'ocnth4Q6-14';
+
+  const dict = {
+    en: {
+      navSuite: 'Modules', navDemo: 'Product Tour', navCalc: 'DSO Calculator', navContact: 'Contact',
+      contactBtn: 'Request Demo',
+      eyebrow: 'BUILT FOR AMBITIOUS SMEs',
+      hero1: 'You Made the Sale.', hero2: 'Now Get Paid.',
+      lead: 'Manage Accounts Receivable, Accounts Payable, and Rebates in one clear, multilingual workspace — with full control before every reminder is sent.',
+      request: 'Request a Live Demo', watch: 'Explore Product Tour ↓',
+      micro: '6 Languages · Aging up to 90+ Days · Semi-Auto Safe Reminders · Google Sheets Powered',
+      overview: 'Receivables Overview', sample: 'Illustrative data',
+      total: 'Total Receivables', portfolio: 'Portfolio overview',
+      overdue: 'Overdue Balance', collected: 'Collected This Month', cash: 'Cash received',
+      aging: 'Receivables Aging', currentBucket: 'Current',
+      problemTag: 'THE REAL PROBLEM', problemTitle: 'Sales are growing. But where is your cash?',
+      problemLead: 'Three questions every SME owner should answer in seconds.',
+      q1: 'Who owes me?', a1: 'See total balance and overdue debt per customer at a glance.',
+      q2: "What's overdue?", a2: 'Track invoices across 1–30, 31–60, 61–90, and 90+ aging buckets.',
+      q3: "Who's following up?", a3: 'Keep R1–R5 reminders, late interest estimates, and sent logs under control.',
+      suiteTag: 'ONE UNIFIED SUITE', suiteTitle: 'Built around SME cash-flow workflows',
+      suiteLead: 'Start with Accounts Receivable, then expand smoothly to Payables and Rebates on the same lightweight stack.',
+      mod1Title: 'Accounts Receivable (AR)', mod1Desc: 'Customer credit tracking, 90+ day aging reports, R1–R5 multilingual email reminders with full preview before sending, and late interest calculation.',
+      mod2Title: 'Accounts Payable (AP)', mod2Desc: 'Track supplier bills, upcoming due dates, and payment schedules so you protect cash flow and avoid late fees.',
+      mod3Title: 'Discount & Rebate', mod3Desc: 'Monitor trade discounts, target tiers, and year-end customer rebates clearly without messy spreadsheet formulas.',
+      tourTag: 'SEE ARSMART IN ACTION', tourTitle: 'A quick tour. A clearer picture.',
+      tourLead: 'Preview key screens right away — or play the 90-second video walkthrough when ready.',
+      tabQueue: '1. Reminder Queue', tabEmail: '2. Safe Preview Email', tabVideo: '3. Video Walkthrough',
+      demoQueueTitle: 'Overdue Queue with Live Aging & Estimated Interest',
+      thInv: 'Invoice', thCust: 'Customer', thOverdue: 'Overdue', thBal: 'Balance', thLvl: 'Level', days: 'days',
+      demoEmailTitle: 'Review Before Sending — Zero Accidental Emails',
+      demoEmailDesc: 'Automatically calculates Total Debt, Overdue Amount, Late Interest, and localized Due Date (dd/mm/yyyy for Vietnamese, mm/dd/yyyy for English) before you click Send.',
+      videoReadyTitle: 'ARSmart 90-Second Walkthrough',
+      videoReadyDesc: 'Host your compressed MP4 on YouTube (Unlisted) or Vimeo and paste the embed ID into YOUTUBE_VIDEO_ID inside index.html so the page stays fast on Vercel.',
+      calcTag: 'CASH FLOW CALCULATOR', calcTitle: 'What could faster collections unlock?',
+      calcLead: 'Estimate working capital released by reducing Days Sales Outstanding (DSO).',
+      salesLabel: 'Monthly credit sales (million VND)', dsoLabel: 'Current DSO (days)', targetLabel: 'Target DSO (days)',
+      resultLabel: 'Potential working capital released', unit: 'million VND',
+      contactTag: "LET'S TALK", contactTitle: 'Ready to see ARSmart with your data?',
+      contactLead: 'Get a quick 15-minute walkthrough tailored to your receivables, payables, and rebate workflow.',
+      formTitle: 'Request a Demo', fName: 'Your Name / Company', fContact: 'Email or Zalo', fNote: 'What do you want to manage?', fSubmit: 'Send Request via Email',
+      footer: 'Multilingual AR, AP & Rebate Suite for SMEs · Built on Vercel & Google Sheets',
+      invalid: 'Enter valid non-negative numbers.', noReduction: 'Target DSO must be lower than current DSO.',
+      disclaimer: 'Illustrative estimate only; not a guaranteed result.',
+      emailSample: '[R5] Notice of Legal Escalation - INV2026-016\n- Customer: Nông Sản Xanh Tây Nguyên\n- Reminder Invoice: INV2026-016 (Overdue 86 days, Due Date: 09/23/2026)\n- Total Balance: ₫375,000,000\n- Of which overdue: ₫250,000,000\n- Late Interest (12%): ₫4,076,712\n- Total Payable: ₫379,076,712'
+    },
+    vi: {
+      navSuite: 'Phân hệ', navDemo: 'Xem thử', navCalc: 'Tính DSO', navContact: 'Liên hệ',
+      contactBtn: 'Đặt lịch demo',
+      eyebrow: 'DÀNH CHO DOANH NGHIỆP SME',
+      hero1: 'Bán được hàng rồi.', hero2: 'Giờ hãy thu được tiền.',
+      lead: 'Quản lý Công nợ phải thu (AR), Phải trả (AP) và Chiết khấu – Rebate trong một giao diện đa ngôn ngữ, kiểm soát trước khi gửi từng thư nhắc nợ.',
+      request: 'Đặt lịch demo trực tiếp', watch: 'Xem thử tính năng ↓',
+      micro: '6 Ngôn ngữ · Tuổi nợ đến 90+ ngày · Nhắc nợ bán tự động an toàn · Chạy trên Google Sheets',
+      overview: 'Tổng quan công nợ', sample: 'Số liệu minh họa',
+      total: 'Tổng công nợ', portfolio: 'Tổng quan danh mục',
+      overdue: 'Nợ quá hạn', collected: 'Đã thu tháng này', cash: 'Tiền đã thu',
+      aging: 'Phân tích tuổi nợ', currentBucket: 'Chưa đến hạn',
+      problemTag: 'VẤN ĐỀ THỰC TẾ', problemTitle: 'Doanh số tăng. Nhưng tiền đang ở đâu?',
+      problemLead: 'Ba câu hỏi chủ doanh nghiệp SME cần trả lời trong vài giây.',
+      q1: 'Ai đang nợ tôi?', a1: 'Xem tổng công nợ và nợ quá hạn của từng khách hàng ngay trên một màn hình.',
+      q2: 'Bao nhiêu đã quá hạn?', a2: 'Theo dõi hóa đơn theo mốc 1–30, 31–60, 61–90 và trên 90 ngày.',
+      q3: 'Ai đang theo dõi?', a3: 'Kiểm soát chặt thư nhắc nợ R1–R5, lãi chậm trả dự kiến và nhật ký đã gửi.',
+      suiteTag: 'BỘ GIẢI PHÁP ĐỒNG BỘ', suiteTitle: 'Thiết kế sát thực tế dòng tiền SME',
+      suiteLead: 'Bắt đầu gọn nhẹ với Công nợ phải thu (AR), sẵn sàng mở rộng sang Phải trả (AP) và Rebate.',
+      mod1Title: 'Công nợ phải thu (AR)', mod1Desc: 'Theo dõi hạn mức, báo cáo tuổi nợ 90+ ngày, thư nhắc R1–R5 đa ngôn ngữ có xem trước trước khi gửi và tự tính lãi chậm trả.',
+      mod2Title: 'Công nợ phải trả (AP)', mod2Desc: 'Quản lý hóa đơn nhà cung cấp, lịch đến hạn và kế hoạch chi tiền để chủ động dòng tiền.',
+      mod3Title: 'Chiết khấu & Rebate', mod3Desc: 'Theo dõi mức chiết khấu thương mại, doanh số bậc thang và thưởng cuối năm rõ ràng, hạn chế sai sót Excel.',
+      tourTag: 'KHÁM PHÁ ARSMART', tourTitle: 'Xem nhanh. Hiểu rõ hơn.',
+      tourLead: 'Xem trước các màn hình cốt lõi ngay tại đây hoặc phát video hướng dẫn 90 giây.',
+      tabQueue: '1. Hàng đợi nhắc nợ', tabEmail: '2. Xem trước thư an toàn', tabVideo: '3. Video 90 giây',
+      demoQueueTitle: 'Danh sách hóa đơn quá hạn & Lãi dự kiến theo thời gian thực',
+      thInv: 'Hóa đơn', thCust: 'Khách hàng', thOverdue: 'Quá hạn', thBal: 'Dư nợ', thLvl: 'Mức', days: 'ngày',
+      demoEmailTitle: 'Rà soát trước khi gửi — Không lo gửi nhầm',
+      demoEmailDesc: 'Tự cộng dồn Tổng công nợ, Nợ quá hạn, Lãi chậm trả và định dạng Ngày đến hạn theo đúng ngôn ngữ (dd/mm/yyyy với tiếng Việt) trước khi bấm Gửi.',
+      videoReadyTitle: 'Video giới thiệu ARSmart (90 giây)',
+      videoReadyDesc: 'Gợi ý: Tải video MP4 đã nén lên YouTube (Không công khai) rồi dán mã ID vào biến YOUTUBE_VIDEO_ID trong file index.html để web tải siêu nhanh trên Vercel.',
+      calcTag: 'CÔNG CỤ TÍNH DÒNG TIỀN', calcTitle: 'Thu tiền nhanh hơn giúp giải phóng bao nhiêu vốn?',
+      calcLead: 'Ước tính vốn lưu động giải phóng khi giảm số ngày thu tiền bình quân (DSO).',
+      salesLabel: 'Doanh thu bán chịu/tháng (triệu VND)', dsoLabel: 'DSO hiện tại (ngày)', targetLabel: 'DSO mục tiêu (ngày)',
+      resultLabel: 'Vốn lưu động có thể giải phóng', unit: 'triệu VND',
+      contactTag: 'KẾT NỐI', contactTitle: 'Muốn xem ARSmart chạy trên dữ liệu của bạn?',
+      contactLead: 'Trao đổi nhanh 15 phút để xem luồng AR, AP và Rebate phù hợp nhất cho doanh nghiệp.',
+      formTitle: 'Đăng ký xem demo', fName: 'Tên / Công ty', fContact: 'Email hoặc Zalo', fNote: 'Bạn đang quan tâm phân hệ nào?', fSubmit: 'Gửi yêu cầu qua Email',
+      footer: 'Bộ giải pháp AR, AP & Rebate đa ngôn ngữ cho SME · Vận hành trên Vercel & Google Sheets',
+      invalid: 'Vui lòng nhập số hợp lệ, không âm.', noReduction: 'DSO mục tiêu phải thấp hơn DSO hiện tại.',
+      disclaimer: 'Chỉ là ước tính minh họa, không bảo đảm kết quả thực tế.',
+      emailSample: '[R5] Thông báo chuyển xử lý pháp lý - INV2026-016\n- Khách hàng: Nông Sản Xanh Tây Nguyên\n- Hóa đơn nhắc: INV2026-016 (Quá hạn 86 ngày, Ngày đến hạn: 23/09/2026)\n- Tổng công nợ: 375.000.000 đ\n- Trong đó nợ quá hạn: 250.000.000 đ\n- Lãi chậm trả (12%): 4.076.712 đ\n- Tổng phải trả: 379.076.712 đ'
+    },
+    fr: {
+      navSuite: 'Modules', navDemo: 'Visite', navCalc: 'Calculateur DSO', navContact: 'Contact',
+      contactBtn: 'Démo',
+      eyebrow: 'CONÇU POUR LES PME',
+      hero1: 'Vous avez vendu.', hero2: 'Maintenant, encaissez.',
+      lead: 'Gérez créances clients (AR), fournisseurs (AP) et remises dans un espace multilingue clair.',
+      request: 'Demander une démo', watch: 'Voir la visite ↓',
+      micro: '6 Langues · Balance âgée 90+ j · Relances sécurisées · Google Sheets',
+      overview: 'Vue des créances', sample: 'Données fictives',
+      total: 'Total des créances', portfolio: 'Vue du portefeuille',
+      overdue: 'Créances échues', collected: 'Encaissé ce mois', cash: 'Paiements reçus',
+      aging: 'Balance âgée', currentBucket: 'Non échu',
+      problemTag: 'LE VRAI PROBLÈME', problemTitle: 'Les ventes augmentent. Mais où est la trésorerie ?',
+      problemLead: 'Trois questions essentielles pour chaque dirigeant.',
+      q1: 'Qui me doit de l’argent ?', a1: 'Consultez les soldes totaux et échus par client.',
+      q2: 'Quelles factures sont échues ?', a2: 'Suivez les tranches 1–30, 31–60, 61–90 et 90+ jours.',
+      q3: 'Qui effectue les relances ?', a3: 'Gardez le contrôle sur les relances R1–R5 et l’historique.',
+      suiteTag: 'SUITE UNIFIÉE', suiteTitle: 'Pensé pour la trésorerie des PME',
+      suiteLead: 'Démarrez avec AR puis évoluez vers AP et les remises.',
+      mod1Title: 'Comptes clients (AR)', mod1Desc: 'Balance âgée 90+, relances multilingues R1–R5 avec aperçu avant envoi et intérêts de retard.',
+      mod2Title: 'Comptes fournisseurs (AP)', mod2Desc: 'Suivez les échéances fournisseurs et les décaissements.',
+      mod3Title: 'Remises & Ristournes', mod3Desc: 'Suivez les paliers de remises annuelles clairement.',
+      tourTag: 'DÉCOUVRIR ARSMART', tourTitle: 'Une courte visite. Une vision claire.',
+      tourLead: 'Aperçu immédiat des écrans clés.',
+      tabQueue: '1. File de relance', tabEmail: '2. Aperçu sécurisé', tabVideo: '3. Vidéo',
+      demoQueueTitle: 'Factures échues et intérêts estimés',
+      thInv: 'Facture', thCust: 'Client', thOverdue: 'Retard', thBal: 'Solde', thLvl: 'Niveau', days: 'j',
+      demoEmailTitle: 'Vérifier avant envoi',
+      demoEmailDesc: 'Calcule le solde total, le montant échu et les intérêts avec le format de date local.',
+      videoReadyTitle: 'Visite vidéo ARSmart (90 s)',
+      videoReadyDesc: 'Ajoutez votre ID YouTube (non répertorié) dans YOUTUBE_VIDEO_ID.',
+      calcTag: 'SIMULATEUR DE TRÉSORERIE', calcTitle: 'Quel gain avec des encaissements plus rapides ?',
+      calcLead: 'Estimez le fonds de roulement libéré en réduisant le DSO.',
+      salesLabel: 'Ventes à crédit mensuelles (millions VND)', dsoLabel: 'DSO actuel (jours)', targetLabel: 'DSO cible (jours)',
+      resultLabel: 'Fonds de roulement libéré', unit: 'millions VND',
+      contactTag: 'CONTACTEZ-NOUS', contactTitle: 'Prêt à voir ARSmart en action ?',
+      contactLead: 'Une présentation rapide de 15 minutes adaptée à vos besoins.',
+      formTitle: 'Demander une démo', fName: 'Nom / Société', fContact: 'E-mail ou Zalo', fNote: 'Modules souhaités ?', fSubmit: 'Envoyer par e-mail',
+      footer: 'Suite AR, AP & Remises pour PME · Vercel & Google Sheets',
+      invalid: 'Saisissez des nombres valides et positifs.', noReduction: 'Le DSO cible doit être inférieur au DSO actuel.',
+      disclaimer: 'Estimation indicative uniquement.',
+      emailSample: '[R5] Avis de transmission contentieuse - INV2026-016\n- Client : Nông Sản Xanh Tây Nguyên\n- Facture : INV2026-016 (Retard 86 j, Échéance : 23/09/2026)\n- Solde total : 375 000 000 đ\n- Dont échu : 250 000 000 đ\n- Intérêts (12 %) : 4 076 712 đ\n- Total à payer : 379 076 712 đ'
+    },
+    zh: {
+      navSuite: '功能模組', navDemo: '產品預覽', navCalc: 'DSO 試算', navContact: '聯絡我們',
+      contactBtn: '預約示範',
+      eyebrow: '專為中小企業打造',
+      hero1: '訂單成交了。', hero2: '款項也要收回來。',
+      lead: '在清晰的多語言介面中統一管理應收 (AR)、應付 (AP) 與返利折扣，發送催款前完全掌握內容。',
+      request: '預約線上示範', watch: '查看產品導覽 ↓',
+      micro: '6 種語言 · 90+ 天帳齡 · 半自動安全催款 · Google Sheets 驅動',
+      overview: '應收帳款總覽', sample: '示範數據',
+      total: '應收帳款總額', portfolio: '帳款概況',
+      overdue: '逾期金額', collected: '本月已收款', cash: '已收款項',
+      aging: '帳齡分析', currentBucket: '未到期',
+      problemTag: '企業的真實痛點', problemTitle: '營收增加了，現金在哪裡？',
+      problemLead: '企業主應能迅速回答三個問題。',
+      q1: '誰還欠我錢？', a1: '快速查看客戶總欠款與逾期金額。',
+      q2: '哪些款項逾期？', a2: '清楚區分 1–30、31–60、61–90 及 90+ 天帳齡。',
+      q3: '誰在跟進催收？', a3: '控管 R1–R5 催款函、滯納金試算與發送紀錄。',
+      suiteTag: '整合式方案', suiteTitle: '貼合中小企業現金流流程',
+      suiteLead: '從應收帳款開始，輕鬆擴展至應付與返利管理。',
+      mod1Title: '應收帳款 (AR)', mod1Desc: '90+ 天帳齡報表、R1–R5 多語言預覽催款與滯納金計算。',
+      mod2Title: '應付帳款 (AP)', mod2Desc: '掌握供應商帳單到期日與付款排程。',
+      mod3Title: '折扣與返利', mod3Desc: '清楚追蹤階梯返利與年度折讓。',
+      tourTag: '認識 ARSMART', tourTitle: '快速瀏覽，一目了然。',
+      tourLead: '直接預覽核心畫面，或觀看 90 秒導覽影片。',
+      tabQueue: '1. 催款佇列', tabEmail: '2. 發送前預覽', tabVideo: '3. 導覽影片',
+      demoQueueTitle: '逾期發票清單與即時利息試算',
+      thInv: '發票', thCust: '客戶', thOverdue: '逾期', thBal: '餘額', thLvl: '級別', days: '天',
+      demoEmailTitle: '發送前確認 — 避免誤發',
+      demoEmailDesc: '自動加總總欠款、逾期金額與滯納金，並依語言切換日期格式。',
+      videoReadyTitle: 'ARSmart 90 秒導覽影片',
+      videoReadyDesc: '建議將影片上傳至 YouTube (不公開)，並填入 YOUTUBE_VIDEO_ID。',
+      calcTag: '現金流試算', calcTitle: '加快收款能釋放多少資金？',
+      calcLead: '依應收帳款收現天數（DSO）下降幅度估算營運資金。',
+      salesLabel: '每月賒銷額（百萬越盾）', dsoLabel: '目前 DSO（天）', targetLabel: '目標 DSO（天）',
+      resultLabel: '可能釋放的營運資金', unit: '百萬 VND',
+      contactTag: '與我們聯繫', contactTitle: '想進一步了解 ARSmart？',
+      contactLead: '15 分鐘線上示範，針對您的應收與應付流程說明。',
+      formTitle: '預約示範', fName: '姓名 / 公司', fContact: 'Email 或 Zalo', fNote: '想了解的模組', fSubmit: '透過 Email 送出',
+      footer: '中小企業多語言 AR、AP 與返利方案 · Vercel & Google Sheets',
+      invalid: '請輸入有效的非負數字。', noReduction: '目標 DSO 必須低於目前 DSO。',
+      disclaimer: '僅供試算參考，不保證實際成效。',
+      emailSample: '[R5] 法律追償通知 - INV2026-016\n- 客戶：Nông Sản Xanh Tây Nguyên\n- 催款發票：INV2026-016 (逾期 86 天, 到期日：2026/09/23)\n- 總欠款：375,000,000 đ\n- 其中逾期：250,000,000 đ\n- 滯納金 (12%)：4,076,712 đ\n- 應付總額：379,076,712 đ'
+    },
+    ja: {
+      navSuite: '機能', navDemo: 'ツアー', navCalc: 'DSO試算', navContact: 'お問い合わせ',
+      contactBtn: 'デモ申込',
+      eyebrow: '中小企業のために',
+      hero1: '売上は立った。', hero2: '次は確実な入金へ。',
+      lead: '売掛金 (AR)・買掛金 (AP)・リベートを多言語で一元管理。送信前に内容をしっかり確認できます。',
+      request: 'デモを申し込む', watch: '機能を見る ↓',
+      micro: '6言語対応 · 90日超の年齢表 · 安全な半自動督促 · Google Sheets連携',
+      overview: '売掛金の概要', sample: 'サンプルデータ',
+      total: '売掛金合計', portfolio: '債権全体',
+      overdue: '延滞残高', collected: '今月の回収額', cash: '入金済み',
+      aging: '売掛金年齢表', currentBucket: '期日前',
+      problemTag: '現場の課題', problemTitle: '売上は伸びている。でも現金はどこに？',
+      problemLead: '経営者がすぐに答えたい3つの質問。',
+      q1: '誰に売掛金がある？', a1: '顧客別の総残高と延滞額をひと目で確認。',
+      q2: '何が延滞している？', a2: '1–30、31–60、61–90、90+日で管理。',
+      q3: '誰が回収を担当？', a3: 'R1–R5督促と遅延損害金・送信履歴を管理。',
+      suiteTag: '統合スイート', suiteTitle: '中小企業のキャッシュフローに最適化',
+      suiteLead: 'ARから始めて、APやリベートへ段階的に拡張可能。',
+      mod1Title: '売掛金管理 (AR)', mod1Desc: '90日超の年齢表、R1–R5多言語プレビュー督促、遅延利息計算。',
+      mod2Title: '買掛金管理 (AP)', mod2Desc: '仕入先請求書の支払期日と出金計画を管理。',
+      mod3Title: '割引・リベート', mod3Desc: '段階的リベートや年末割戻をクリアに管理。',
+      tourTag: 'ARSMART の操作を見る', tourTitle: '短いツアーで、わかりやすく。',
+      tourLead: '主要画面をすぐに確認できます。',
+      tabQueue: '1. 督促キュー', tabEmail: '2. 送信前プレビュー', tabVideo: '3. 動画ツアー',
+      demoQueueTitle: '延滞請求書と見込利息一覧',
+      thInv: '請求書', thCust: '顧客', thOverdue: '延滞', thBal: '残高', thLvl: 'レベル', days: '日',
+      demoEmailTitle: '送信前確認で誤送信を防止',
+      demoEmailDesc: '合計残高・延滞額・利息を自動計算し、言語別の支払期日フォーマットで表示。',
+      videoReadyTitle: 'ARSmart 90秒デモ動画',
+      videoReadyDesc: 'YouTube（限定公開）にアップロードし、YOUTUBE_VIDEO_IDに設定してください。',
+      calcTag: 'キャッシュフロー試算', calcTitle: '回収が早まると何が変わる？',
+      calcLead: 'DSO短縮による運転資金の解放額を試算。',
+      salesLabel: '月間掛売上高（百万VND）', dsoLabel: '現在のDSO（日）', targetLabel: '目標DSO（日）',
+      resultLabel: '解放できる運転資金の目安', unit: '百万 VND',
+      contactTag: 'お問い合わせ', contactTitle: 'ARSmart を詳しく知りたいですか？',
+      contactLead: '15分のオンラインデモをご案内します。',
+      formTitle: 'デモを申し込む', fName: 'お名前 / 会社名', fContact: 'メール または Zalo', fNote: 'ご関心のある機能', fSubmit: 'メールで送信',
+      footer: '中小企業向け多言語 AR・AP・リベート管理 · Vercel & Google Sheets',
+      invalid: '有効な0以上の数値を入力してください。', noReduction: '目標DSOは現在のDSOより小さくしてください。',
+      disclaimer: '参考試算であり、成果を保証するものではありません。',
+      emailSample: '[R5] 法的措置移行のご通知 - INV2026-016\n- 顧客：Nông Sản Xanh Tây Nguyên\n- 請求書：INV2026-016 (延滞 86日, 期日：2026/09/23)\n- 総残高：375,000,000 đ\n- うち延滞：250,000,000 đ\n- 遅延損害金 (12%)：4,076,712 đ\n- お支払総額：379,076,712 đ'
+    },
+    ko: {
+      navSuite: '모듈', navDemo: '둘러보기', navCalc: 'DSO 계산기', navContact: '문의하기',
+      contactBtn: '데모 요청',
+      eyebrow: '중소기업을 위한 솔루션',
+      hero1: '판매는 완료했습니다.', hero2: '이제 대금을 회수하세요.',
+      lead: '매출채권(AR), 매입채무(AP), 리베이트를 다국어 화면에서 한눈에 관리하고 발송 전 직접 확인하세요.',
+      request: '라이브 데모 요청', watch: '제품 둘러보기 ↓',
+      micro: '6개 언어 · 90일+ 연령표 · 안전한 반자동 독촉 · Google Sheets 연동',
+      overview: '매출채권 현황', sample: '예시 데이터',
+      total: '총 매출채권', portfolio: '채권 현황',
+      overdue: '연체 채권', collected: '이번 달 회수액', cash: '입금 완료',
+      aging: '채권 연령 분석', currentBucket: '미도래',
+      problemTag: '실제 비즈니스 고민', problemTitle: '매출은 늘어나는데, 현금은 어디에 있나요?',
+      problemLead: '경영자가 빠르게 답해야 할 세 가지 질문.',
+      q1: '누가 돈을 갚아야 하나요?', a1: '고객별 총 잔액과 연체 금액을 즉시 확인하세요.',
+      q2: '얼마나 연체되었나요?', a2: '1–30, 31–60, 61–90, 90+일 구간으로 관리하세요.',
+      q3: '누가 회수를 진행하나요?', a3: 'R1–R5 독촉, 연체이자, 발송 기록을 관리하세요.',
+      suiteTag: '통합 스위트', suiteTitle: '중소기업 현금흐름에 맞춘 설계',
+      suiteLead: 'AR로 시작해 AP와 리베이트까지 손쉽게 확장하세요.',
+      mod1Title: '매출채권 (AR)', mod1Desc: '90일+ 연령표, R1–R5 다국어 미리보기 독촉 및 연체이자 계산.',
+      mod2Title: '매입채무 (AP)', mod2Desc: '공급업체 청구서 만기일과 지급 일정을 관리합니다.',
+      mod3Title: '할인 및 리베이트', mod3Desc: '단계별 리베이트와 연말 정산을 명확하게 추적합니다.',
+      tourTag: 'ARSMART 살펴보기', tourTitle: '짧은 투어로 쉽게 이해하세요.',
+      tourLead: '핵심 화면을 바로 미리 보세요.',
+      tabQueue: '1. 독촉 대기열', tabEmail: '2. 발송 전 미리보기', tabVideo: '3. 영상 가이드',
+      demoQueueTitle: '연체 청구서 및 예상 이자 현황',
+      thInv: '청구서', thCust: '고객사', thOverdue: '연체', thBal: '잔액', thLvl: '단계', days: '일',
+      demoEmailTitle: '발송 전 확인으로 오발송 방지',
+      demoEmailDesc: '총 잔액, 연체액, 이자를 자동 계산하고 언어별 날짜 형식을 적용합니다.',
+      videoReadyTitle: 'ARSmart 90초 데모 영상',
+      videoReadyDesc: 'YouTube(일부 공개)에 업로드 후 YOUTUBE_VIDEO_ID에 입력하세요.',
+      calcTag: '현금흐름 계산기', calcTitle: '회수 기간을 줄이면 얼마나 도움이 될까요?',
+      calcLead: 'DSO 단축으로 확보 가능한 운전자금을 추정합니다.',
+      salesLabel: '월 외상매출액 (백만 VND)', dsoLabel: '현재 DSO (일)', targetLabel: '목표 DSO (일)',
+      resultLabel: '확보 가능한 운전자금 추정치', unit: '백만 VND',
+      contactTag: '문의하기', contactTitle: 'ARSmart가 궁금하신가요?',
+      contactLead: '15분 맞춤 데모를 통해 워크플로를 확인하세요.',
+      formTitle: '데모 요청', fName: '이름 / 회사명', fContact: '이메일 또는 Zalo', fNote: '관심 있는 모듈', fSubmit: '이메일로 요청',
+      footer: '중소기업용 다국어 AR, AP & 리베이트 스위트 · Vercel & Google Sheets',
+      invalid: '0 이상의 올바른 숫자를 입력하세요.', noReduction: '목표 DSO는 현재 DSO보다 작아야 합니다.',
+      disclaimer: '참고용 추정치이며 결과를 보장하지 않습니다.',
+      emailSample: '[R5] 법적 조치 이관 안내 - INV2026-016\n- 고객사: Nông Sản Xanh Tây Nguyên\n- 독촉 청구서: INV2026-016 (연체 86일, 만기일: 2026. 09. 23.)\n- 총 잔액: 375,000,000 đ\n- 그중 연체 잔액: 250,000,000 đ\n- 연체이자 (12%): 4,076,712 đ\n- 총 납부액: 379,076,712 đ'
+    }
+  };
+
+  const $ = id => document.getElementById(id);
+  let lang = 'vi';
+
+  function translate() {
+    lang = $('lang').value;
+    document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : lang;
+    document.querySelectorAll('[data-t]').forEach(el => {
+      const k = el.dataset.t;
+      if (dict[lang] && dict[lang][k]) el.textContent = dict[lang][k];
+      else if (dict.en[k]) el.textContent = dict.en[k];
+    });
+    if ($('emailPreviewBox')) $('emailPreviewBox').textContent = (dict[lang].emailSample || dict.en.emailSample);
+    calculate();
+  }
+
+  function calculate() {
+    const v = ['sales', 'dso', 'target'].map(id => $(id).value.trim());
+    const [s, d, t] = v.map(Number);
+    const txt = dict[lang] || dict.en;
+    if (v.some(x => x === '') || ![s, d, t].every(Number.isFinite) || s < 0 || s > 1e8 || d < 0 || d > 3650 || t < 0 || t > 3650) {
+      $('result').textContent = '—';
+      $('calcDetail').textContent = txt.invalid;
+      return;
+    }
+    if (t >= d) {
+      $('result').textContent = '0 VND';
+      $('calcDetail').textContent = txt.noReduction;
+      return;
+    }
+    const amount = s * (d - t) / 30;
+    const locale = lang === 'zh' ? 'zh-TW' : lang;
+    const fmt = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
+    $('result').textContent = `${fmt.format(amount)} ${txt.unit || 'million VND'}`;
+    $('calcDetail').textContent = txt.disclaimer;
+  }
+
+  window.switchDemo = function (key, btn) {
+    document.querySelectorAll('.demo-tab').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.demo-screen').forEach(s => s.classList.remove('active'));
+    btn.classList.add('active');
+    $('demo-' + key).classList.add('active');
+  };
+
+  if (YOUTUBE_VIDEO_ID) {
+    $('videoBox').innerHTML = `<iframe src="https://www.youtube.com/embed/${YOUTUBE_VIDEO_ID}" title="ARSmart Product Tour" allowfullscreen loading="lazy"></iframe>`;
+  }
+
+  $('demoForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = $('fName').value.trim();
+    const contact = $('fContact').value.trim();
+    const note = $('fNote').value.trim();
+    const subject = encodeURIComponent(`[ARSmart Demo] ${name}`);
+    const body = encodeURIComponent(`Name / Company: ${name}\nContact: ${contact}\nInterest: ${note}`);
+    window.location.href = `mailto:arsmart.support@gmail.com?subject=${subject}&body=${body}`;
+    $('formMsg').textContent = lang === 'vi'
+      ? 'Đang mở ứng dụng email để gửi yêu cầu...'
+      : 'Opening your email app to send the request...';
+  });
+
+  $('lang').addEventListener('change', translate);
+  ['sales', 'dso', 'target'].forEach(id => $(id).addEventListener('input', calculate));
+  translate();
+})();
+</script>
+</body>
+</html>
