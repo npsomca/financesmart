@@ -305,39 +305,44 @@ footer{
         <strong data-t="demoQueueTitle">Danh sách hóa đơn quá hạn & Lãi chậm trả dự kiến</strong>
         <div style="overflow-x:auto">
           <table class="mock-table">
-            <thead>
-              <tr>
-                <th data-t="thInv">Hóa đơn</th>
-                <th data-t="thCust">Khách hàng</th>
-                <th data-t="thOverdue">Quá hạn</th>
-                <th data-t="thBal">Dư nợ</th>
-                <th data-t="thLvl">Mức</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>INV-2026-060</strong></td>
-                <td>Công ty TNHH MTV Bình Dương Agro</td>
-                <td>235 <span data-t="days">ngày</span></td>
-                <td><strong>328.000.000 đ</strong></td>
-                <td><span class="chip st-r5">R5</span></td>
-              </tr>
-              <tr>
-                <td><strong>INV-2026-021</strong></td>
-                <td>Thực Phẩm Á Châu</td>
-                <td>42 <span data-t="days">ngày</span></td>
-                <td><strong>145.000.000 đ</strong></td>
-                <td><span class="chip st-r3">R3</span></td>
-              </tr>
-              <tr>
-                <td><strong>INV-2026-028</strong></td>
-                <td>Thiết Bị Tân Tiến</td>
-                <td>0 <span data-t="days">ngày</span></td>
-                <td><strong>90.000.000 đ</strong></td>
-                <td><span class="chip st-ok">OK</span></td>
-              </tr>
-            </tbody>
-          </table>
+  <thead>
+    <tr>
+      <th data-t="thInv">Hóa đơn</th>
+      <th data-t="thCust">Khách hàng</th>
+      <th data-t="thOverdue">Quá hạn</th>
+      <th data-t="thBal">Dư nợ</th>
+      <th data-t="thInterest">Lãi dự kiến (12%)</th>
+      <th data-t="thLvl">Mức</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>INV-2026-060</strong></td>
+      <td>Công ty TNHH MTV Bình Dương Agro</td>
+      <td>235 <span data-t="days">ngày</span></td>
+      <td><strong>328.000.000 đ</strong></td>
+      <td style="color:#DC2626;font-weight:700">25.341.370 đ</td>
+      <td><span class="chip st-r5">R5</span></td>
+    </tr>
+    <tr>
+      <td><strong>INV-2026-021</strong></td>
+      <td>Thực Phẩm Á Châu</td>
+      <td>42 <span data-t="days">ngày</span></td>
+      <td><strong>145.000.000 đ</strong></td>
+      <td style="color:#B45309;font-weight:700">2.002.192 đ</td>
+      <td><span class="chip st-r3">R3</span></td>
+    </tr>
+    <tr>
+      <td><strong>INV-2026-028</strong></td>
+      <td>Thiết Bị Tân Tiến</td>
+      <td>0 <span data-t="days">ngày</span></td>
+      <td><strong>90.000.000 đ</strong></td>
+      <td style="color:#64748B">0 đ</td>
+      <td><span class="chip st-ok">OK</span></td>
+    </tr>
+  </tbody>
+</table>
+
         </div>
       </div>
 
@@ -455,7 +460,7 @@ footer{
       tourLead:'Xem trước các màn hình cốt lõi ngay tại đây hoặc phát video hướng dẫn 90 giây.',
       tabQueue:'1. Hàng đợi nhắc nợ (ARSmart)', tabEmail:'2. Xem trước thư an toàn', tabVideo:'3. Video 90 giây',
       demoQueueTitle:'Danh sách hóa đơn quá hạn & Lãi chậm trả dự kiến',
-      thInv:'Hóa đơn', thCust:'Khách hàng', thOverdue:'Quá hạn', thBal:'Dư nợ', thLvl:'Mức', days:'ngày',
+      thInv:'Hóa đơn', thCust:'Khách hàng', thOverdue:'Quá hạn', thBal:'Dư nợ', thInterest:'Lãi dự kiến (12%)', thLvl:'Mức', days:'ngày',
       demoEmailTitle:'Rà soát trước khi gửi — Không lo gửi nhầm',
       demoEmailDesc:'Tự động cộng dồn Tổng công nợ, Nợ quá hạn, Lãi chậm trả và định dạng ngày đến hạn theo đúng ngôn ngữ trước khi bấm Gửi.',
       calcTag:'CÔNG CỤ TÍNH DÒNG TIỀN', calcTitle:'Thu tiền nhanh hơn giúp giải phóng bao nhiêu vốn?',
@@ -475,7 +480,8 @@ footer{
         customersmart:{desc:'Chấm điểm rủi ro tín dụng & lưu trữ hồ sơ pháp lý khách hàng.',tags:['Điểm tín dụng','Tra cứu pháp lý','Cảnh báo rủi ro']},
         inventorysmart:{desc:'Theo dõi tồn kho & quản lý hàng cận date / chương trình xả kho.',tags:['Tồn kho tối ưu','Cảnh báo cận date','Xả kho']},
         rebatesmart:{desc:'Quyết toán chiết khấu, thưởng doanh số & theo dõi audit log.',tags:['Chiết khấu thương mại','Thưởng doanh số','Audit log']},
-        legalsmart:{desc:'Theo dõi hồ sơ khởi kiện, sơ thẩm, phúc thẩm & thi hành án.',tags:['Tiến độ vụ kiện','Lưu trữ hồ sơ','Cảnh báo thời hạn']}
+        legalsmart:{desc:'Theo dõi hồ sơ khởi kiện, sơ thẩm, phúc thẩm & thi hành án.',tags:['Tiến độ vụ kiện','Lưu trữ hồ sơ','Cảnh báo thời hạn']},
+        
       }
     },
     en: {
@@ -494,7 +500,7 @@ footer{
       tourLead:'Preview core screens right here or watch the 90-second walkthrough.',
       tabQueue:'1. Reminder Queue (ARSmart)', tabEmail:'2. Safe Preview Email', tabVideo:'3. 90s Video',
       demoQueueTitle:'Overdue Invoices & Estimated Late Interest',
-      thInv:'Invoice', thCust:'Customer', thOverdue:'Overdue', thBal:'Balance', thLvl:'Level', days:'days',
+      thInv:'Invoice', thCust:'Customer', thOverdue:'Overdue', thBal:'Balance', thInterest:'Est. Interest (12%)', thLvl:'Level', days:'days',
       demoEmailTitle:'Review Before Sending — Zero Accidental Emails',
       demoEmailDesc:'Automatically totals balance, overdue amount, and late interest with localized date formats before you click Send.',
       calcTag:'CASH FLOW CALCULATOR', calcTitle:'What could faster collections unlock?',
@@ -532,7 +538,7 @@ footer{
       tourLead:'直接预览核心界面或观看 90 秒导览视频。',
       tabQueue:'1. 催收队列 (ARSmart)', tabEmail:'2. 安全预览邮件', tabVideo:'3. 90秒视频',
       demoQueueTitle:'逾期发票清单与滞纳金估算',
-      thInv:'发票', thCust:'客户', thOverdue:'逾期', thBal:'余额', thLvl:'级别', days:'天',
+      thInv:'发票', thCust:'客户', thOverdue:'逾期', thBal:'余额', thInterest:'预计滞纳金 (12%)', thLvl:'级别', days:'天',
       demoEmailTitle:'发送前确认 — 避免误发',
       demoEmailDesc:'自动汇总欠款、逾期金额与滞纳金，并适配多语言日期格式。',
       calcTag:'现金流试算器', calcTitle:'加快收款能释放多少资金？',
@@ -569,7 +575,7 @@ footer{
       tourLead:'主要画面の確認や90秒動画をご覧いただけます。',
       tabQueue:'1. 督促キュー (ARSmart)', tabEmail:'2. 送信前プレビュー', tabVideo:'3. 90秒動画',
       demoQueueTitle:'延滞請求書と遅延利息見込',
-      thInv:'請求書', thCust:'顧客', thOverdue:'延滞', thBal:'残高', thLvl:'レベル', days:'日',
+      thInv:'請求書', thCust:'顧客', thOverdue:'延滞', thBal:'残高', thInterest:'遅延利息見込 (12%)', thLvl:'レベル', days:'日',
       demoEmailTitle:'送信前チェックで誤送信を防止',
       demoEmailDesc:'合計残高・延滞額・利息を自動計算して確認できます。',
       calcTag:'キャッシュフロー試算', calcTitle:'回収の早期化で生まれる資金は？',
@@ -606,7 +612,7 @@ footer{
       tourLead:'핵심 화면과 90초 소개 영상을 확인하세요.',
       tabQueue:'1. 독촉 대기열 (ARSmart)', tabEmail:'2. 발송 전 미리보기', tabVideo:'3. 90초 영상',
       demoQueueTitle:'연체 청구서 및 예상 연체이자',
-      thInv:'청구서', thCust:'고객사', thOverdue:'연체', thBal:'잔액', thLvl:'단계', days:'일',
+      thInv:'청구서', thCust:'고객사', thOverdue:'연체', thBal:'잔액', thInterest:'예상 연체이자 (12%)', thLvl:'단계', days:'일',
       demoEmailTitle:'발송 전 확인으로 오발송 방지',
       demoEmailDesc:'총 잔액, 연체액, 이자를 자동 계산하여 확인 후 발송합니다.',
       calcTag:'현금흐름 계산기', calcTitle:'회수가 빨라지면 얼마나 확보될까요?',
@@ -643,7 +649,7 @@ footer{
       tourLead:'ดูตัวอย่างหน้าจอหลักหรือวิดีโอแนะนำ 90 วินาที',
       tabQueue:'1. คิวแจ้งเตือนหนี้ (ARSmart)', tabEmail:'2. ตรวจทานก่อนส่ง', tabVideo:'3. วิดีโอ 90 วินาที',
       demoQueueTitle:'รายการใบแจ้งหนี้เกินกำหนดและดอกเบี้ยคาดการณ์',
-      thInv:'ใบแจ้งหนี้', thCust:'ลูกค้า', thOverdue:'เกินกำหนด', thBal:'ยอดคงค้าง', thLvl:'ระดับ', days:'วัน',
+      thInv:'ใบแจ้งหนี้', thCust:'ลูกค้า', thOverdue:'เกินกำหนด', thBal:'ยอดคงค้าง', thInterest:'ดอกเบี้ยคาดการณ์ (12%)', thLvl:'ระดับ', days:'วัน',
       demoEmailTitle:'ตรวจสอบก่อนส่ง — ป้องกันการส่งผิด',
       demoEmailDesc:'คำนวณยอดรวม ยอดเกินกำหนด และดอกเบี้ยให้อัตโนมัติก่อนกดส่ง',
       calcTag:'เครื่องคำนวณกระแสเงินสด', calcTitle:'เก็บเงินเร็วขึ้นช่วยปลดล็อกเงินทุนเท่าไร?',
